@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vantage Row | Affordable Cars, Motorhomes, E-Bikes & Boats (Demo)</title>
+<meta name="claude:search" content="Vantage Row is a demo online vehicle marketplace with a dark premium look. Visitors browse sample cars, motorhomes, electric bikes and boats, rotate interactive 3D models, filter by price, brand, year and location, save favourites, and explore seller and admin dashboards. Similar to a dealership or Autotrader-style site.">
+<meta name="description" content="Browse demo listings of affordable cars, motorhomes, electric bikes and boats with interactive 3D models. Demo inventory only.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c10">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Vantage Row (demo)","description":"Demo vehicle marketplace"}</script>
+<style>
+:root{--bg:#0a0c10;--panel:#14171d;--panel2:#1b1f27;--line:#2a2f3a;--tx:#f4f6fa;--mut:#9aa3b2;--blue:#2d8cff;--blue2:#6cb4ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Syne,system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.w{width:min(1200px,100% - 32px);margin:0 auto}
+.demo{background:var(--blue);color:#001a33;text-align:center;font-size:13px;font-weight:700;padding:6px 12px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,12,16,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-family:Syne;font-weight:800;font-size:22px;letter-spacing:-.02em}.logo b{color:var(--blue)}
+nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+nav a,nav button.l{padding:8px 12px;border-radius:99px;color:var(--mut);font-weight:500;background:none;border:0}
+nav a:hover,nav a.on{color:var(--tx);background:var(--panel2)}
+.burger{display:none;margin-left:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#00132b;border:0;border-radius:12px;padding:12px 20px;font-weight:700;transition:transform .15s,background .15s}
+.btn:hover{background:var(--blue2);transform:translateY(-2px)}
+.btn.g{background:transparent;color:var(--tx);border:1px solid var(--line)}.btn.g:hover{background:var(--panel2)}
+.hero{position:relative;padding:40px 0 56px;background:radial-gradient(ellipse at 70% 40%,#10294d 0,transparent 60%)}
+.hero .w{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.03em;font-weight:800}
+.hero p{color:var(--mut);font-size:19px;max-width:30em}
+.stage{position:relative;aspect-ratio:4/3;min-height:300px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(180deg,#0f131a,#07090c);overflow:hidden;touch-action:pan-y;cursor:grab}
+.stage:active{cursor:grabbing}.stage canvas{display:block;width:100%;height:100%}
+.stage .hint{position:absolute;left:16px;bottom:12px;font-size:12px;color:var(--mut);pointer-events:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 14px;color:var(--mut)}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#00132b;font-weight:700}
+.search{display:flex;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;margin-top:24px;flex-wrap:wrap}
+.search input,.search select{flex:1 1 140px;background:var(--panel2);border:0;border-radius:10px;padding:12px;color:var(--tx);min-width:0}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+section.s{padding:64px 0}section.s h2{font-size:clamp(28px,4vw,44px);margin-bottom:8px}
+.sub{color:var(--mut);margin:0 0 28px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.cat{position:relative;border-radius:22px;border:1px solid var(--line);background:var(--panel);overflow:hidden;text-align:left;padding:0;transition:transform .3s,border-color .3s;perspective:600px}
+.cat:hover{transform:translateY(-6px) rotateX(3deg);border-color:var(--blue)}
+.cat div{padding:14px 18px}.cat b{font-family:Syne;font-size:20px}.cat span{display:block;color:var(--mut);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:#3a4a66}
+.art{display:block;width:100%;height:auto;aspect-ratio:5/3}
+.card .im{position:relative}.heart{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(10,12,16,.7);border:1px solid var(--line);font-size:18px}
+.heart.on{color:#ff5d7a}.tag{position:absolute;top:12px;left:12px;background:var(--blue);color:#00132b;font-weight:700;font-size:12px;padding:3px 10px;border-radius:99px}
+.card .b{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:18px}.price{font-family:Syne;font-weight:700;font-size:22px;color:var(--blue2)}.price s{color:var(--mut);font-size:14px;margin-left:8px;font-weight:400}
+.meta{display:flex;flex-wrap:wrap;gap:6px;color:var(--mut);font-size:13px}.meta span{background:var(--panel2);border-radius:99px;padding:2px 10px}
+.band{background:var(--panel);border-block:1px solid var(--line)}
+.quote{background:var(--panel2);border-radius:20px;padding:22px;border:1px solid var(--line)}.quote p{margin:0 0 12px}.quote small{color:var(--mut)}
+.news{display:flex;gap:10px;flex-wrap:wrap;max-width:520px}.news input{flex:1 1 220px}
+footer{border-top:1px solid var(--line);padding:48px 0 32px;color:var(--mut);font-size:14px}
+footer .w{display:grid;gap:28px;grid-template-columns:2fr 1fr 1fr 1fr}footer h4{color:var(--tx);margin:0 0 10px;font-family:Syne}footer a{display:block;padding:3px 0}footer a:hover{color:var(--tx)}
+.browse{display:grid;grid-template-columns:270px 1fr;gap:24px;padding:32px 0 64px}
+.filters{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:12px;align-self:start;position:sticky;top:84px}
+label{font-size:13px;color:var(--mut);display:grid;gap:4px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.detail{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding:32px 0}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}th{color:var(--mut);font-weight:500}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.note{background:#0f2342;border:1px solid #1f4a86;border-radius:12px;padding:10px 14px;font-size:14px;margin:12px 0}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}.stat div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.stat b{font-family:Syne;font-size:28px;display:block}
+.doc{max-width:760px;padding:48px 0 72px}.doc h1{font-size:clamp(34px,5vw,56px);margin-bottom:18px}.doc h3{margin:26px 0 6px}.doc p{color:#c9d0dc}
+.fg{display:grid;gap:12px}
+@media(max-width:900px){.hero .w,.detail,.browse{grid-template-columns:1fr}.filters{position:static}footer .w{grid-template-columns:1fr 1fr}.burger{display:block}
+nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 16px}nav.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useEffect,useRef,useMemo}=React;const html=htm.bind(React.createElement);
+const CATS=[['car','Affordable Cars','Reliable daily drivers'],['rv','Motorhomes & RVs','Home on the road'],['bike','Electric Bikes','Commute without limits'],['boat','Boats & Yachts','Days on the water']];
+const KIND={car:'car',rv:'rv',bike:'bike',boat:'boat'};
+// Demo inventory: cat,brand,name,year,price,miles,cond,location,color,specs,description
+const RAW=[
+['car','Nissan','Leaf SV',2021,14900,38000,'Used','Austin, TX','#2d8cff','Range:149 mi|Battery:40 kWh|Drive:FWD|Seats:5','One-owner electric hatchback with a fresh battery health report and quick-charge port.'],
+['car','Toyota','Corolla LE',2024,22400,12,'New','Denver, CO','#e8ecf3','Engine:2.0L 4-cyl|MPG:32 city / 41 hwy|Drive:FWD|Seats:5','Brand-new compact sedan with a full factory warranty and driver-assist suite.'],
+['car','Hyundai','Kona Electric',2022,19750,24500,'Used','Portland, OR','#1c2330','Range:258 mi|Battery:64 kWh|Drive:FWD|Seats:5','Long-range electric crossover with heated seats and a clean history.'],
+['car','Honda','Civic Sport',2020,17300,41200,'Used','Tampa, FL','#c9ccd3','Engine:2.0L 4-cyl|MPG:30 city / 38 hwy|Trans:CVT|Seats:5','Sporty, efficient and well maintained, with service records included.'],
+['rv','Winnebago','Micro Minnie 2108DS',2019,38500,22000,'Used','Boise, ID','#f1f3f7','Length:24 ft|Sleeps:4|Fresh water:35 gal|Slide-outs:1','Lightweight travel trailer with a double-slide floor plan and a dry-bath layout.'],
+['rv','Thor','Four Winds 24F',2021,52900,16800,'Used','Phoenix, AZ','#d9dde6','Length:25 ft|Sleeps:4|Engine:Ford V6|Generator:Yes','Class C motorhome with a rear queen bed, generator and backup camera.'],
+['rv','Airstream','Basecamp 16X',2023,41000,0,'New','Salt Lake City, UT','#aeb6c4','Length:16 ft|Sleeps:2|Weight:3,000 lb|Solar-ready:Yes','Compact aluminium travel trailer that a mid-size SUV can tow.'],
+['bike','Aventon','Level.2 Commuter',2024,1499,0,'New','Brooklyn, NY','#2d8cff','Motor:500 W|Range:60 mi|Battery:672 Wh|Top speed:28 mph','Class 3 commuter e-bike with integrated lights and hydraulic disc brakes.'],
+['bike','Rad Power','RadRunner Plus',2023,999,310,'Used','Seattle, WA','#3a4252','Motor:750 W|Range:45 mi|Payload:350 lb|Brakes:Hydraulic','Utility e-bike that carries passengers and cargo with ease.'],
+['bike','Specialized','Turbo Vado 4.0',2022,2800,1900,'Used','Boulder, CO','#e6e9ef','Motor:Mission Control|Range:80 mi|Battery:710 Wh|Frame:Alloy','Premium mid-drive commuter with app-tuned assist and fenders.'],
+['boat','Bayliner','Element E18',2021,24900,95,'Used','Orlando, FL','#f1f3f7','Length:18 ft|Engine:Mercury 115 hp|Capacity:7|Hours:95','Easy-to-drive bowrider with trailer included. Ready for the lake.'],
+['boat','Boston Whaler','130 Super Sport',2022,18500,40,'Used','Charleston, SC','#2d8cff','Length:13 ft|Engine:Mercury 40 hp|Capacity:4|Hull:Unsinkable','Famously stable little boat. Great for families and fishing.'],
+['boat','Sea Ray','SLX 260',2018,89000,310,'Used','San Diego, CA','#d9dde6','Length:26 ft|Engine:V8 350 hp|Capacity:12|Hours:310','Sport cruiser with a swim platform, bimini top and sound system.']
+].map((r,i)=>{const[cat,brand,name,year,price,mi,cond,loc,color,sp,desc]=r;return{id:i+1,cat,brand,name,year,price,mi,cond,loc,color,desc,specs:sp.split('|').map(s=>s.split(':')),was:(i%3==0)?Math.round(price*1.12/100)*100:0}});
+const usd=n=>'$'+n.toLocaleString('en-US');
+const ART={
+car:'<path d="M50 170 L68 142 Q90 112 140 106 L196 82 Q228 74 266 92 L314 110 Q352 116 366 150 L372 170 Z"/><path fill="#0a0c10" opacity=".55" d="M150 108 L198 88 Q224 82 252 96 L286 110 Z"/><circle cx="118" cy="174" r="27" fill="#0a0c10" stroke="#9aa3b2" stroke-width="5"/><circle cx="302" cy="174" r="27" fill="#0a0c10" stroke="#9aa3b2" stroke-width="5"/>',
+rv:'<path d="M40 72 H290 V172 H40 Z M290 100 H340 Q362 110 372 140 V172 H290 Z"/><rect x="70" y="92" width="50" height="34" fill="#0a0c10" opacity=".55"/><rect x="140" y="92" width="50" height="34" fill="#0a0c10" opacity=".55"/><rect x="300" y="108" width="46" height="30" fill="#0a0c10" opacity=".55"/><circle cx="110" cy="176" r="24" fill="#0a0c10" stroke="#9aa3b2" stroke-width="5"/><circle cx="320" cy="176" r="24" fill="#0a0c10" stroke="#9aa3b2" stroke-width="5"/>',
+bike:'<circle cx="105" cy="168" r="46" fill="none" stroke="#9aa3b2" stroke-width="6"/><circle cx="305" cy="168" r="46" fill="none" stroke="#9aa3b2" stroke-width="6"/><path d="M105 168 L180 168 L158 100 M180 168 L270 100 M158 100 L270 100 L305 168" fill="none" stroke-width="8" stroke-linejoin="round"/><rect x="150" y="128" width="64" height="14" rx="5" fill="#2d8cff"/><path d="M262 96 L292 82 M150 96 H176" stroke-width="8" fill="none"/>',
+boat:'<path d="M30 150 H372 Q352 204 300 204 H100 Q50 200 30 150 Z"/><path fill="#0a0c10" opacity=".55" d="M150 150 L168 112 H262 L286 150 Z"/><path d="M214 112 V60 M214 62 L252 108" stroke="#9aa3b2" stroke-width="5" fill="none"/><path d="M0 206 Q50 192 100 206 T200 206 T300 206 T400 206" fill="none" stroke="#2d8cff" stroke-width="3" opacity=".7"/>'};
+function Art({kind,color}){const id='g'+kind+color.slice(1);return html`<svg className="art" viewBox="0 0 400 240" role="img" aria-label=${kind+' illustration'}><defs><linearGradient id=${id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b2230"/><stop offset="1" stopColor="#090b0f"/></linearGradient></defs><rect width="400" height="240" fill=${'url(#'+id+')'}/><ellipse cx="205" cy="206" rx="170" ry="12" fill="#2d8cff" opacity=".18"/><g fill=${color} dangerouslySetInnerHTML=${{__html:ART[kind]}}></g></svg>`}
+// ---------- 3D ----------
+function build(kind,color){const T=THREE,g=new T.Group();
+const paint=new T.MeshStandardMaterial({color,metalness:.45,roughness:.28}),glass=new T.MeshStandardMaterial({color:0x0b1220,metalness:.9,roughness:.1}),tire=new T.MeshStandardMaterial({color:0x111111,roughness:.9}),hub=new T.MeshStandardMaterial({color:0xb8c0cc,metalness:.8,roughness:.3}),glow=new T.MeshBasicMaterial({color:0x6cb4ff});
+const ext=(p,d,m)=>{const s=new T.Shape();p.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));const o=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:.07,bevelThickness:.07,bevelSegments:2});o.translate(0,0,-d/2);return new T.Mesh(o,m)};
+const box=(w,h,d,x,y,z,m)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),m);b.position.set(x,y,z);g.add(b);return b};
+const wheel=(x,z,r,w)=>{const a=new T.Mesh(new T.CylinderGeometry(r,r,w,32),tire),h=new T.Mesh(new T.CylinderGeometry(r*.55,r*.55,w+.02,20),hub);a.add(h);a.rotation.x=Math.PI/2;a.position.set(x,r,z);g.add(a)};
+const bar=(a,b,r,m)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),c=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),10),m);c.position.copy(A.clone().add(B).multiplyScalar(.5));c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());g.add(c)};
+if(kind=='car'){g.add(ext([[-2.1,.35],[-2.1,.85],[-1.2,.95],[-.7,1.45],[.7,1.45],[1.4,.95],[2.1,.8],[2.1,.35]],1.7,paint));const gl=ext([[-.62,.93],[-.35,1.38],[.65,1.38],[1.2,.93]],1.76,glass);gl.position.y=.04;g.add(gl);[-1.3,1.3].forEach(x=>[-.85,.85].forEach(z=>wheel(x,z,.42,.3)));[-.6,.6].forEach(z=>box(.05,.1,.3,2.16,.7,z,glow))}
+if(kind=='rv'){g.add(ext([[-2.6,.55],[-2.6,2.4],[1.5,2.4],[1.5,1.7],[2.6,1.4],[2.6,.55]],1.9,paint));[-1.8,-.6,.6].forEach(x=>[-.97,.97].forEach(z=>box(.8,.6,.04,x,1.6,z,glass)));[-.97,.97].forEach(z=>box(.9,.5,.04,2.1,1.25,z,glass));box(5.4,.12,1.92,-.0,.9,0,new T.MeshStandardMaterial({color:0x2d8cff}));[-1.6,1.7].forEach(x=>[-.95,.95].forEach(z=>wheel(x,z,.5,.35)))}
+if(kind=='bike'){const fm=new T.MeshStandardMaterial({color,metalness:.5,roughness:.3});[-1.1,1.1].forEach(x=>{const t=new T.Mesh(new T.TorusGeometry(.72,.07,12,40),tire);t.position.set(x,.8,0);g.add(t)});const R=[-1.1,.8,0],BB=[-.1,.65,0],S=[-.4,1.55,0],H=[.75,1.5,0],F=[1.1,.8,0];[[R,BB],[BB,S],[R,S],[S,H],[BB,H],[H,F]].forEach(([a,b])=>bar(a,b,.06,fm));box(.9,.18,.2,.35,1.0,0,glow);box(.5,.08,.22,-.5,1.65,0,tire);box(.08,.08,1,.8,1.78,0,tire);bar(H,[.82,1.78,0],.05,tire)}
+if(kind=='boat'){g.add(ext([[-2.6,.3],[-2.7,1.1],[1.6,1.2],[3.2,1.1],[2.9,.3]],1.5,paint));const c=ext([[-.8,1.2],[-.5,2.0],[1,2.0],[1.5,1.2]],1.2,new T.MeshStandardMaterial({color:0xf1f3f7,roughness:.4}));c.position.y=.05;g.add(c);box(1.7,.4,1.24,.3,1.7,0,glass);box(5.4,.08,1.52,0,1.18,0,new T.MeshStandardMaterial({color:0x2d8cff}));bar([.2,2,0],[.2,3.2,0],.04,hub)}
+g.position.y=.05;return g}
+function Viewer({kind,color,hint=true}){const ref=useRef(),[fail,setFail]=useState(!window.THREE);
+useEffect(()=>{if(!window.THREE)return;const T=THREE,el=ref.current;let r;try{r=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){setFail(true);return}
+r.setPixelRatio(Math.min(devicePixelRatio||1,2));el.prepend(r.domElement);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.1,100);cam.position.set(6.2,3,7.4);cam.lookAt(0,.9,0);
+sc.add(new T.AmbientLight(0xffffff,.55),new T.HemisphereLight(0xbcd4ff,0x080a0e,.7));const d=new T.DirectionalLight(0xffffff,1.3);d.position.set(4,8,5);sc.add(d);const p=new T.PointLight(0x2d8cff,1.6,30);p.position.set(-5,2,-4);sc.add(p);
+const ring=new T.Mesh(new T.RingGeometry(3.6,3.7,80),new T.MeshBasicMaterial({color:0x2d8cff,side:2}));ring.rotation.x=-Math.PI/2;ring.position.y=.01;sc.add(ring);
+const floor=new T.Mesh(new T.CircleGeometry(3.6,64),new T.MeshStandardMaterial({color:0x10141b,metalness:.6,roughness:.5}));floor.rotation.x=-Math.PI/2;sc.add(floor);
+const m=build(kind,color),pivot=new T.Group();pivot.add(m);pivot.rotation.y=-2.4;sc.add(pivot);
+let drag=false,lx=0,raf,t0=performance.now();const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const dn=e=>{drag=true;lx=e.clientX},mv=e=>{if(drag){pivot.rotation.y+=(e.clientX-lx)*.01;lx=e.clientX}},up=()=>drag=false;
+el.addEventListener('pointerdown',dn);addEventListener('pointermove',mv);addEventListener('pointerup',up);
+const rs=()=>{const w=el.clientWidth,h=el.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.position.set(6.2,3,7.4).multiplyScalar(w/h<1?1.35:1);cam.lookAt(0,.9,0);cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(rs);ro.observe(el);rs();
+const loop=()=>{raf=requestAnimationFrame(loop);const t=(performance.now()-t0)/1000;if(!drag&&!rm)pivot.rotation.y+=t<1.6?.035*(1.6-t):.004;if(rm&&t<.1)pivot.rotation.y=.6;r.render(sc,cam)};loop();
+return()=>{cancelAnimationFrame(raf);ro.disconnect();removeEventListener('pointermove',mv);removeEventListener('pointerup',up);el.removeEventListener('pointerdown',dn);r.dispose();r.domElement.remove()}},[kind,color]);
+return html`<div className="stage" ref=${ref} aria-label=${'Interactive 3D '+kind+' model. Drag to rotate.'}>${fail&&html`<${Art} kind=${kind} color=${color}/>`}${hint&&!fail&&html`<span className="hint">Drag to rotate · demo 3D model</span>`}</div>`}
+// ---------- UI ----------
+function Card({v,fav,toggle,go}){return html`<article className="card"><div className="im"><a href=${'#listing-'+v.id} onClick=${()=>go('listing-'+v.id)}><${Art} kind=${v.cat} color=${v.color}/></a>${v.was?html`<span className="tag">Deal</span>`:null}<button className=${'heart'+(fav?' on':'')} aria-pressed=${fav} aria-label="Save to wishlist" onClick=${()=>toggle(v.id)}>${fav?'♥':'♡'}</button></div>
+<div className="b"><h3><a href=${'#listing-'+v.id}>${v.year} ${v.brand} ${v.name}</a></h3><div className="price">${usd(v.price)}${v.was?html`<s>${usd(v.was)}</s>`:null}</div><div className="meta"><span>${v.cond}</span><span>${v.mi?v.mi.toLocaleString()+(v.cat=='boat'?' hrs':v.cat=='bike'?' mi':' mi'):'0 mi'}</span><span>${v.loc}</span></div><small style=${{color:'var(--mut)'}}>Demo listing</small></div></article>`}
+function Row({title,sub,items,fav,toggle,go,bg}){return html`<section className=${'s'+(bg?' band':'')}><div className="w"><h2>${title}</h2><p className="sub">${sub}</p><div className="grid">${items.map(v=>html`<${Card} key=${v.id} v=${v} fav=${fav.includes(v.id)} toggle=${toggle} go=${go}/>`)}</div></div></section>`}
+function Home({go,setF,fav,toggle}){const [k,setK]=useState('car'),[q,setQ]=useState(''),[c,setC]=useState('');const kc={car:'#2d8cff',rv:'#e8ecf3',bike:'#2d8cff',boat:'#e8ecf3'};
+return html`<div>
+<section className="hero"><div className="w"><div><h1>Your Next Adventure Starts Here.</h1><p>Discover affordable cars, motorhomes, electric bikes and boats.</p>
+<form className="search" role="search" onSubmit=${e=>{e.preventDefault();setF(f=>({...f,q,cat:c}));go('browse')}}><input aria-label="Search" placeholder="Brand or model" value=${q} onChange=${e=>setQ(e.target.value)}/><select aria-label="Category" value=${c} onChange=${e=>setC(e.target.value)}><option value="">All categories</option>${CATS.map(x=>html`<option key=${x[0]} value=${x[0]}>${x[1]}</option>`)}</select><button className="btn">Search</button></form></div>
+<div><${Viewer} kind=${k} color=${kc[k]}/><div className="tabs" role="tablist">${CATS.map(x=>html`<button key=${x[0]} className=${k==x[0]?'on':''} onClick=${()=>setK(x[0])}>${x[1].split(' &')[0]}</button>`)}</div></div></div></section>
+<section className="s"><div className="w"><h2>Browse categories</h2><p className="sub">Four ways to get moving.</p><div className="grid">${CATS.map(x=>html`<button key=${x[0]} className="cat" onClick=${()=>{setF(f=>({...f,cat:x[0],q:''}));go('browse')}}><${Art} kind=${x[0]} color="#e8ecf3"/><div><b>${x[1]}</b><span>${x[2]}</span></div></button>`)}</div></div></section>
+<${Row} title="Featured vehicles" sub="Hand-picked demo listings." items=${[RAW[0],RAW[5],RAW[7],RAW[12]]} fav=${fav} toggle=${toggle} go=${go} bg=${1}/>
+<${Row} title="Best deals" sub="Price drops on demo inventory." items=${RAW.filter(v=>v.was).slice(0,4)} fav=${fav} toggle=${toggle} go=${go}/>
+<${Row} title="Recently added" sub="Fresh to the demo catalogue." items=${RAW.slice(-4).reverse()} fav=${fav} toggle=${toggle} go=${go} bg=${1}/>
+<section className="s"><div className="w"><h2>What buyers say</h2><p className="sub">Sample testimonials for layout purposes. These are not real customers.</p><div className="grid">${[['Found a weekend trailer in one evening. Filters made it easy.','Sample buyer, Utah'],['The e-bike listing had every spec I needed.','Sample buyer, New York'],['Listing a boat took minutes.','Sample seller, Florida']].map((t,i)=>html`<div className="quote" key=${i}><p>“${t[0]}”</p><small>${t[1]}</small></div>`)}</div></div></section>
+<section className="s band"><div className="w"><h2>Get new listings first</h2><p className="sub">Newsletter sign-up is a demo and stores nothing.</p><${Demo} fields=${[]} btn="Subscribe" inline=${1}/></div></section></div>`}
+function Demo({fields,btn,inline}){const [ok,setOk]=useState(false);if(ok)return html`<div className="note">Demo only: nothing was sent or saved. Connect a backend to enable this form.</div>`;
+return html`<form className=${inline?'news':'fg'} onSubmit=${e=>{e.preventDefault();setOk(true)}}>${inline&&html`<input type="email" required aria-label="Email" placeholder="you@example.com"/>`}${fields.map(f=>html`<label key=${f[0]}>${f[0]}${f[1]=='area'?html`<textarea rows="4" required></textarea>`:f[1]=='sel'?html`<select>${f[2].map(o=>html`<option key=${o}>${o}</option>`)}</select>`:html`<input type=${f[1]} required=${f[1]!='number'}/>`}</label>`)}<button className="btn">${btn}</button></form>`}
+function Browse({f,setF,fav,toggle,go}){const brands=[...new Set(RAW.map(v=>v.brand))].sort(),locs=[...new Set(RAW.map(v=>v.loc))].sort();const set=k=>e=>setF({...f,[k]:e.target.value});
+const list=RAW.filter(v=>(!f.cat||v.cat==f.cat)&&(!f.brand||v.brand==f.brand)&&(!f.cond||v.cond==f.cond)&&(!f.loc||v.loc==f.loc)&&(!f.min||v.price>=+f.min)&&(!f.max||v.price<=+f.max)&&(!f.year||v.year>=+f.year)&&(!f.q||(v.brand+' '+v.name).toLowerCase().includes(f.q.toLowerCase())));
+return html`<div className="w browse"><aside className="filters" aria-label="Filters"><h3>Filters</h3><label>Search<input value=${f.q} onChange=${set('q')} placeholder="Brand or model"/></label><label>Category<select value=${f.cat} onChange=${set('cat')}><option value="">All</option>${CATS.map(x=>html`<option key=${x[0]} value=${x[0]}>${x[1]}</option>`)}</select></label><div className="two"><label>Min price<input type="number" value=${f.min} onChange=${set('min')}/></label><label>Max price<input type="number" value=${f.max} onChange=${set('max')}/></label></div><label>Brand<select value=${f.brand} onChange=${set('brand')}><option value="">Any</option>${brands.map(b=>html`<option key=${b}>${b}</option>`)}</select></label><label>Year (from)<input type="number" value=${f.year} onChange=${set('year')} placeholder="2020"/></label><label>Condition<select value=${f.cond} onChange=${set('cond')}><option value="">Any</option><option>New</option><option>Used</option></select></label><label>Location<select value=${f.loc} onChange=${set('loc')}><option value="">Anywhere</option>${locs.map(b=>html`<option key=${b}>${b}</option>`)}</select></label><button className="btn g" onClick=${()=>setF(F0)}>Clear filters</button></aside>
+<div><h2 style=${{marginBottom:14}}>${list.length} demo listing${list.length==1?'':'s'}</h2>${list.length?html`<div className="grid">${list.map(v=>html`<${Card} key=${v.id} v=${v} fav=${fav.includes(v.id)} toggle=${toggle} go=${go}/>`)}</div>`:html`<div className="box">No matches. Widen the price range or clear a filter.</div>`}</div></div>`}
+function Detail({id,fav,toggle}){const v=RAW.find(x=>x.id==id),[mode,setMode]=useState(null);if(!v)return html`<div className="w doc"><h1>Listing not found</h1></div>`;
+return html`<div className="w detail"><div><${Viewer} kind=${v.cat} color=${v.color}/><p style=${{color:'var(--mut)',fontSize:13}}>Interactive model shows the vehicle type, not this exact unit. Real photos can be added per listing.</p></div>
+<div><div className="meta"><span>${v.cond}</span><span>${v.year}</span><span>${v.loc}</span><span>Demo listing</span></div><h1 style=${{fontSize:'clamp(30px,4vw,46px)',margin:'10px 0'}}>${v.brand} ${v.name}</h1><div className="price" style=${{fontSize:32}}>${usd(v.price)}${v.was?html`<s>${usd(v.was)}</s>`:null}</div><p>${v.desc}</p>
+<div style=${{display:'flex',gap:10,flexWrap:'wrap',margin:'16px 0'}}><button className="btn" onClick=${()=>setMode('Contact seller')}>Contact Seller</button><button className="btn g" onClick=${()=>setMode('Request more information')}>Request More Information</button><button className="btn g" onClick=${()=>toggle(v.id)}>${fav.includes(v.id)?'♥ Saved':'♡ Save'}</button></div>
+${mode&&html`<div className="box"><h3 style=${{marginBottom:10}}>${mode}</h3><${Demo} key=${mode} fields=${[['Name','text'],['Email','email'],['Message','area']]} btn="Send message"/></div>`}
+<div className="tw" style=${{marginTop:16}}><table><tbody>${[['Year',v.year],['Mileage / hours',v.mi?v.mi.toLocaleString():'0'],['Condition',v.cond],['Location',v.loc],...v.specs].map(s=>html`<tr key=${s[0]}><th>${s[0]}</th><td>${s[1]}</td></tr>`)}</tbody></table></div></div></div>`}
+function Seller(){const [rows,setR]=useState(RAW.slice(0,3));return html`<div className="w" style=${{padding:'32px 0 64px'}}><h1 style=${{marginBottom:6}}>Seller dashboard</h1><div className="note">Demo data. Real sales stats need a backend and authentication.</div><div className="stat"><div><b>3</b>Active listings</div><div><b>128</b>Views (sample)</div><div><b>9</b>Enquiries (sample)</div></div><div className="tw"><table><thead><tr><th>Listing</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody>${rows.map(r=>html`<tr key=${r.id}><td>${r.year} ${r.brand} ${r.name}</td><td>${usd(r.price)}</td><td>Active</td><td><button className="btn g" onClick=${()=>setR(rows.filter(x=>x.id!=r.id))}>Remove</button></td></tr>`)}</tbody></table></div></div>`}
+function Admin(){const [st,setSt]=useState(()=>Object.fromEntries(RAW.map((v,i)=>[v.id,i%4==3?'Pending':'Approved'])));return html`<div className="w" style=${{padding:'32px 0 64px'}}><h1 style=${{marginBottom:6}}>Admin dashboard</h1><div className="note">Demo only. Changes live in this tab and reset on reload. Not protected by login.</div><div className="tw"><table><thead><tr><th>Listing</th><th>Category</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody>${RAW.map(v=>html`<tr key=${v.id}><td>${v.year} ${v.brand} ${v.name}</td><td>${v.cat}</td><td>${usd(v.price)}</td><td>${st[v.id]}</td><td><button className="btn g" onClick=${()=>setSt({...st,[v.id]:st[v.id]=='Approved'?'Hidden':'Approved'})}>${st[v.id]=='Approved'?'Hide':'Approve'}</button></td></tr>`)}</tbody></table></div></div>`}
+function Auth(){const [m,setM]=useState('Sign in');return html`<div className="w doc"><h1>${m}</h1><div className="tabs">${['Sign in','Register'].map(x=>html`<button key=${x} className=${m==x?'on':''} onClick=${()=>setM(x)}>${x}</button>`)}</div><div className="note">Interface only. No accounts exist until an authentication service is connected.</div><${Demo} key=${m} fields=${m=='Register'?[['Full name','text'],['Email','email'],['Password','password']]:[['Email','email'],['Password','password']]} btn=${m}/></div>`}
+function Sell(){return html`<div className="w doc"><h1>Sell your vehicle</h1><div className="note">Demo form. Submissions are not saved or reviewed until a backend is connected.</div><${Demo} fields=${[['Category','sel',CATS.map(c=>c[1])],['Brand','text'],['Model','text'],['Year','number'],['Price (USD)','number'],['Mileage or hours','number'],['Condition','sel',['Used','New']],['Location','text'],['Description','area']]} btn="Submit listing"/></div>`}
+function Page({t}){const P={about:['About Vantage Row',['Vantage Row is a demo marketplace concept for affordable cars, motorhomes, e-bikes and boats.','The design, 3D viewer and dashboards are real, working front-end code. Inventory is sample data.']],
+privacy:['Privacy Policy',['Template text for a demo site. Replace with advice from a qualified lawyer before launch.','This demo stores only your saved favourites in your own browser. Forms send nothing.','When a backend is added, describe what data you collect, why, how long you keep it, and how people can request deletion.']],
+terms:['Terms of Service',['Template text for a demo site. Replace with advice from a qualified lawyer before launch.','Listings are fictional. No vehicle can be bought, and no payment is taken.','A live version needs terms covering seller verification, listing accuracy, payments, refunds and disputes.']]}[t];
+return html`<div className="w doc"><h1>${P[0]}</h1>${P[1].map((p,i)=>html`<p key=${i}>${p}</p>`)}</div>`}
+function Contact(){return html`<div className="w doc"><h1>Contact us</h1><div className="note">Demo form. Messages are not delivered.</div><${Demo} fields=${[['Name','text'],['Email','email'],['Message','area']]} btn="Send message"/></div>`}
+const F0={q:'',cat:'',min:'',max:'',brand:'',year:'',cond:'',loc:''};
+function App(){const [view,setView]=useState(()=>location.hash.slice(1)||'home'),[open,setOpen]=useState(false),[f,setF]=useState(F0),[fav,setFav]=useState(()=>{try{return JSON.parse(localStorage.getItem('vr-fav')||'[]')}catch(e){return[]}});
+useEffect(()=>{const h=()=>{setView(location.hash.slice(1)||'home');setOpen(false);scrollTo(0,0)};addEventListener('hashchange',h);return()=>removeEventListener('hashchange',h)},[]);
+const go=v=>{if(location.hash.slice(1)==v)setView(v);else location.hash=v};
+const toggle=id=>setFav(a=>{const n=a.includes(id)?a.filter(x=>x!=id):[...a,id];try{localStorage.setItem('vr-fav',JSON.stringify(n))}catch(e){}return n});
+useEffect(()=>{document.title=(view=='home'?'Vantage Row':view.replace('-',' '))+' | Vantage Row (Demo)'},[view]);
+const cat=c=>{setF({...F0,cat:c});go('browse')};const lk=(v,t)=>html`<a href=${'#'+v} className=${view==v?'on':''}>${t}</a>`;
+let body;if(view.startsWith('listing-'))body=html`<${Detail} id=${view.slice(8)} fav=${fav} toggle=${toggle}/>`;else if(view=='browse')body=html`<${Browse} f=${f} setF=${setF} fav=${fav} toggle=${toggle} go=${go}/>`;else if(view=='wishlist')body=html`<div className="w" style=${{padding:'32px 0 64px'}}><h1 style=${{marginBottom:18}}>Your wishlist</h1>${fav.length?html`<div className="grid">${RAW.filter(v=>fav.includes(v.id)).map(v=>html`<${Card} key=${v.id} v=${v} fav=${true} toggle=${toggle} go=${go}/>`)}</div>`:html`<div className="box">Nothing saved yet. Tap ♡ on any listing.</div>`}</div>`;else if(view=='seller')body=html`<${Seller}/>`;else if(view=='admin')body=html`<${Admin}/>`;else if(view=='login')body=html`<${Auth}/>`;else if(view=='sell')body=html`<${Sell}/>`;else if(view=='contact')body=html`<${Contact}/>`;else if(['about','privacy','terms'].includes(view))body=html`<${Page} t=${view}/>`;else body=html`<${Home} go=${go} setF=${setF} fav=${fav} toggle=${toggle}/>`;
+return html`<div><div className="demo">Demo site: inventory is sample data. Accounts, forms and payments are not live.</div>
+<header><div className="w"><a href="#home" className="logo">Vantage<b>Row</b></a><button className="burger" aria-expanded=${open} onClick=${()=>setOpen(!open)}>Menu</button><nav className=${open?'open':''}><button className="l" onClick=${()=>cat('car')}>Cars</button><button className="l" onClick=${()=>cat('rv')}>Motorhomes</button><button className="l" onClick=${()=>cat('bike')}>E-bikes</button><button className="l" onClick=${()=>cat('boat')}>Boats</button>${lk('sell','Sell')}${lk('wishlist','♡ '+fav.length)}${lk('login','Sign in')}</nav></div></header>
+<main>${body}</main>
+<footer><div className="w"><div><div className="logo">Vantage<b>Row</b></div><p>A demo marketplace built to plug into a real database, login and payment provider.</p></div><div><h4>Shop</h4><a href="#browse">All listings</a><a href="#wishlist">Wishlist</a><a href="#sell">Sell a vehicle</a></div><div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a><a href="#seller">Seller dashboard</a><a href="#admin">Admin dashboard</a></div><div><h4>Legal</h4><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a></div></div></footer></div>`}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+</body>
+</html>

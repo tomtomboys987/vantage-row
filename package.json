@@ -1,0 +1,7 @@
+{
+  "name": "vantage-row",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vantage Row - demo 3D vehicle marketplace (static site, no build step)",
+  "license": "UNLICENSED"
+}
